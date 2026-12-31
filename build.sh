@@ -19,7 +19,10 @@ export CFLAGS="$* -fPIC"
 cd "$BUCK_SCRATCH_PATH"
 perl "$src/Configure" "$target" shared no-module no-tests no-docs \
     --prefix=/usr --openssldir=/etc/ssl
-make -s -j6 build_libs
+# Keep $ORIGIN literal through Make and the shell so the loader finds
+# the sibling DSO even when --as-needed drops it from the executable.
+printf '%s\n' '-rpath' '$ORIGIN' > runpath.rsp
+make -s -j6 build_libs LDFLAGS="-Wl,@$PWD/runpath.rsp"
 mkdir -p "$out/include/openssl"
 cp "$src"/include/openssl/*.h include/openssl/*.h "$out/include/openssl/"
 cp libcrypto.a libssl.a libcrypto.so.3 libssl.so.3 "$out/"

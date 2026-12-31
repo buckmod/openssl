@@ -7,4 +7,4 @@ public_header: include/openssl/ssl.h.in
 sha256: 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
 strip_prefix: openssl-3.5.10
 url: https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
-version: 3.5.10.1
+version: 3.5.10.2

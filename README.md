@@ -13,7 +13,7 @@ For a checkout under `vendor/openssl`, add this entry to the root
 ```
 
 The equivalent Registry command is
-`./buckmod add buckmod/openssl@3.5.10.1 --yes`.
+`./buckmod add buckmod/openssl@3.5.10.2 --yes`.
 
 ```python
 cxx_binary(
@@ -43,6 +43,11 @@ and shared objects with SONAMEs `libssl.so.3` and `libcrypto.so.3`.
 The profile uses `no-module` and sets the default configuration directory
 to `/etc/ssl`. Applications supply their trust store and runtime configuration.
 The package only provides the libraries and headers.
+
+When packaging shared libraries, keep `libssl.so.3` and
+`libcrypto.so.3` in the same directory. The loader uses `$ORIGIN`
+to find `libcrypto.so.3` even when `--as-needed` removes it
+from the executable's direct dependencies.
 
 ## Verify
 
