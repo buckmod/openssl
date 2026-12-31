@@ -35,6 +35,11 @@ cat > BUCK <<'BUCK'
 BUCK
 "$root/buck2" mod resolve
 "$root/buck2" mod check
+"$root/buck2" mod inspect dep --targets > targets
+diff -u - targets <<'TARGETS'
+dep//:crypto
+dep//:ssl
+TARGETS
 args=(-c "cxx.compiler=$compiler" -j "${JOBS:-8}")
 "$root/buck2" test //:static //:shared "${args[@]}"
 for style in static shared; do
