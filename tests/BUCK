@@ -1,0 +1,32 @@
+load("//:cases.bzl", "CASES")
+
+prebuilt_cxx_library(
+    name = "internal",
+    header_only = True,
+    header_dirs = ["//:source[test]", "//:source[apps]", "//:source[internal]", "//:source"],
+)
+
+cxx_library(
+    name = "testutil",
+    srcs = ["//:source[testutil]"],
+    exported_deps = [":internal", "//:crypto"],
+    preferred_linkage = "static",
+)
+
+[
+    cxx_test(
+        name = name,
+        srcs = ["//:source[{}]".format(name)],
+        deps = [":testutil"] + (["//:ssl"] if name == "ssl_ctx_test" else []),
+        # Match the configuration used by upstream test/run_tests.pl.
+        env = {"OPENSSL_CONF": "$(location //:source)/apps/openssl.cnf"},
+        link_style = "static",
+    )
+    for name in CASES
+]
+
+cxx_test(
+    name = "smoke",
+    srcs = ["consumer.cc"],
+    deps = ["//:ssl"],
+)
